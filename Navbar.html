@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Bootstrap Vertical Tabs</title>
+
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body{
+background:#f4f4f4;
+}
+
+.container-box{
+background:white;
+padding:30px;
+margin-top:50px;
+border-radius:10px;
+box-shadow:0px 0px 10px rgba(0,0,0,0.1);
+}
+
+.tab-content{
+padding:20px;
+border:1px solid #ddd;
+border-radius:5px;
+background:#fff;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+<div class="container-box">
+
+<h2 class="text-center mb-4">Bootstrap Vertical Tabs Example</h2>
+
+<div class="d-flex align-items-start">
+
+<!-- Left Side Menu -->
+<div class="nav flex-column nav-pills me-3" id="v-pills-tab" role="tablist" aria-orientation="vertical">
+
+<button class="nav-link active"
+id="v-pills-home-tab"
+data-bs-toggle="pill"
+data-bs-target="#v-pills-home"
+type="button"
+role="tab">
+Home
+</button>
+
+<button class="nav-link"
+id="v-pills-profile-tab"
+data-bs-toggle="pill"
+data-bs-target="#v-pills-profile"
+type="button"
+role="tab">
+Profile
+</button>
+
+<button class="nav-link"
+id="v-pills-messages-tab"
+data-bs-toggle="pill"
+data-bs-target="#v-pills-messages"
+type="button"
+role="tab">
+Messages
+</button>
+
+<button class="nav-link"
+id="v-pills-settings-tab"
+data-bs-toggle="pill"
+data-bs-target="#v-pills-settings"
+type="button"
+role="tab">
+Settings
+</button>
+
+<button class="nav-link"
+id="v-pills-disabled-tab"
+data-bs-toggle="pill"
+data-bs-target="#v-pills-disabled"
+type="button"
+role="tab"
+disabled>
+Disabled
+</button>
+
+</div>
+
+<!-- Right Side Content -->
+<div class="tab-content flex-grow-1" id="v-pills-tabContent">
+
+<div class="tab-pane fade show active"
+id="v-pills-home"
+role="tabpanel">
+
+<h4>Home</h4>
+<p>
+Welcome to the Home section. This is an example of Bootstrap vertical tabs.
+You can add text, images, forms, or any content here.
+</p>
+
+</div>
+
+<div class="tab-pane fade"
+id="v-pills-profile"
+role="tabpanel">
+
+<h4>Profile</h4>
+<p>
+This is the Profile tab content. You can show user profile information here.
+Bootstrap makes it easy to switch tabs.
+</p>
+
+</div>
+
+<div class="tab-pane fade"
+id="v-pills-messages"
+role="tabpanel">
+
+<h4>Messages</h4>
+<p>
+This section can contain user messages or notifications.
+Bootstrap tabs dynamically change content.
+</p>
+
+</div>
+
+<div class="tab-pane fade"
+id="v-pills-settings"
+role="tabpanel">
+
+<h4>Settings</h4>
+<p>
+Here you can place settings options such as account settings,
+privacy settings, and preferences.
+</p>
+
+</div>
+
+<div class="tab-pane fade"
+id="v-pills-disabled"
+role="tabpanel">
+
+<h4>Disabled</h4>
+<p>
+This tab is disabled and cannot be clicked.
+</p>
+
+</div>
+
+</div>
+
+</div>
+</div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EV Bike Store | Pro</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <style>
+        body { background: #f8f9fa; font-family: 'Segoe UI', sans-serif; }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            padding: 40px;
+        }
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            transition: 0.3s;
+        }
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 8px 20px rgba(0,0,0,0.1); }
+        .product-card img { width: 100%; height: 180px; object-fit: contain; margin-bottom: 15px; }
+        .price { color: #198754; font-weight: bold; font-size: 1.2rem; }
+        
+        /* Remove Button Styling */
+        .btn-remove {
+            color: #dc3545;
+            cursor: pointer;
+            border: none;
+            background: none;
+            transition: 0.2s;
+        }
+        .btn-remove:hover { color: #a71d2a; transform: scale(1.1); }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-dark bg-dark sticky-top">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="#">⚡ EV STORE</a>
+        <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#cartModal">
+            <i class="bi bi-cart3"></i> Cart (<span id="cart-count">0</span>)
+        </button>
+    </div>
+</nav>
+
+<div class="text-center py-5">
+    <h1 class="display-5 fw-bold">Electric Collection</h1>
+    <p class="text-muted">Pick your favorite EV and manage your selection below.</p>
+</div>
+
+<div class="product-grid">
+    <div class="product-card">
+        <img src="https://cdn.bikedekho.com/processedimages/ultraviolette/f77/source/f7768a816a13cca5.jpg">
+        <h5>Sport Bike F77</h5>
+        <p class="price">₹1,25,000</p>
+        <button class="btn btn-outline-primary w-100 add-to-cart" data-name="Sport Bike F77" data-price="125000">Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+        <img src="https://img-cdn.evfy.in/products/iqube-PrimaryImage.webp">
+        <h5>Urban iQube</h5>
+        <p class="price">₹95,000</p>
+        <button class="btn btn-outline-primary w-100 add-to-cart" data-name="Urban iQube" data-price="95000">Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+        <img src="https://cdn.olaelectric.com/sites/evdp/pages/gen3/ola_s1pro_plus_gen3_web_image.webp">
+        <h5>S1 Pro Scooter</h5>
+        <p class="price">₹75,000</p>
+        <button class="btn btn-outline-primary w-100 add-to-cart" data-name="S1 Pro Scooter" data-price="75000">Add to Cart</button>
+    </div>
+</div>
+
+<div class="modal fade" id="cartModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-light">
+                <h5 class="modal-title">Your Shopping Cart</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <ul id="cart-items-list" class="list-group mb-3">
+                    </ul>
+                <div class="d-flex justify-content-between fw-bold fs-5 border-top pt-3">
+                    <span>Grand Total:</span>
+                    <span id="cart-total" class="text-success">₹0</span>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-link text-muted" onclick="clearCart()">Clear All</button>
+                <button class="btn btn-primary px-4">Checkout</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    let cart = [];
+    const cartCount = document.getElementById('cart-count');
+    const cartList = document.getElementById('cart-items-list');
+    const cartTotal = document.getElementById('cart-total');
+
+    // ADD TO CART
+    document.querySelectorAll('.add-to-cart').forEach(button => {
+        button.addEventListener('click', () => {
+            const name = button.getAttribute('data-name');
+            const price = parseInt(button.getAttribute('data-price'));
+            
+            cart.push({ name, price });
+            updateCartUI();
+        });
+    });
+
+    // REMOVE SINGLE ITEM
+    function removeItem(index) {
+        cart.splice(index, 1); // Removes 1 element at the specific index
+        updateCartUI();
+    }
+
+    // UPDATE UI
+    function updateCartUI() {
+        cartCount.innerText = cart.length;
+
+        if (cart.length === 0) {
+            cartList.innerHTML = '<li class="list-group-item text-center text-muted">Cart is empty</li>';
+            cartTotal.innerText = '₹0';
+            return;
+        }
+
+        cartList.innerHTML = '';
+        let total = 0;
+
+        cart.forEach((item, index) => {
+            total += item.price;
+            const li = document.createElement('li');
+            li.className = 'list-group-item d-flex justify-content-between align-items-center animate__animated animate__fadeIn';
+            li.innerHTML = `
+                <div>
+                    <strong>${item.name}</strong><br>
+                    <small class="text-success">₹${item.price.toLocaleString()}</small>
+                </div>
+                <button class="btn-remove" onclick="removeItem(${index})">
+                    <i class="bi bi-trash3-fill"></i>
+                </button>
+            `;
+            cartList.appendChild(li);
+        });
+
+        cartTotal.innerText = `₹${total.toLocaleString()}`;
+    }
+
+    // CLEAR ENTIRE CART
+    function clearCart() {
+        if(confirm("Are you sure you want to empty the cart?")) {
+            cart = [];
+            updateCartUI();
+        }
+    }
+</script>
+
+</body>
+</html>
